@@ -1,0 +1,10 @@
+services:
+  app:
+    build: ./app
+    environment:
+      - DB_PATH=sqlite:///bazingasim.db
+      - SECRET_KEY=test-key
+      - DEBUG_MODE=True
+      - ADMIN_USERNAME=admin
+      - ADMIN_PASSWORD=test-password
+      - FLAG=STT{test-flag}

@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+
+{% block title %}Conversation{% endblock %}
+
+{% block content %}
+<div class="chat-wrap">
+    <div class="chat-card">
+        <h2>Flask WebSocket Chat</h2>
+        <p>Talk to the admin in real time.</p>
+
+        <div id="messages" class="chat-box"></div>
+
+        <div class="chat-row">
+            <input id="msg" type="text" placeholder="Enter your message">
+            <button type="button" onclick="sendMessage()">Send</button>
+        </div>
+
+        <div class="footer-links">
+            <a href="{{ url_for('serve_index') }}">Back home</a>
+        </div>
+    </div>
+</div>
+
+<script>
+    const socket = io();
+    const room = {{ room|tojson }};
+    const isAdmin = {{ is_admin|tojson }};
+    const username = {{ current_user.username|tojson }};
+
+    socket.on("connect", function () {
+        if (isAdmin) {
+            socket.emit("admin_join_room", { room: room });
+        } else {
+            socket.emit("join_own_room");
+        }
+    });
+
+    socket.on("message", function(data) {
+        const messages = document.getElementById("messages");
+        messages.innerHTML += `<div class="chat-msg">${data}</div>`;
+        messages.scrollTop = messages.scrollHeight;
+    });
+
+    function sendMessage() {
+        const msgInput = document.getElementById("msg");
+        const message = msgInput.value.trim();
+        if (!message) return;
+        socket.send(message);
+        msgInput.value = "";
+    }
+</script>
+{% endblock %}

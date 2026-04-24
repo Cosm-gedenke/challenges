@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block title %}Register{% endblock %}
+{% block content %}
+<section class="form-page">
+    <div class="container">
+        <div class="form-card narrow">
+            <h1>Register</h1>
+            <p>Create your bazinga account.</p>
+            <form class="form" action="/api/register" method="POST">
+                <div>
+                    <label for="username">Username</label>
+                    <input id="username" name="username" type="text" required>
+                </div>
+                <div>
+                    <label for="password">Password</label>
+                    <input id="password" name="password" type="password" required>
+                </div>
+                <button class="btn btn-primary" type="submit">Create account</button>
+            </form>
+            <div class="form-links">
+                Already registered? <a href="{{ url_for('serve_login') }}">Login</a>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

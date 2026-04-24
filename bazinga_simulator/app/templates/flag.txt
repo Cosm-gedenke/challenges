@@ -1,0 +1,5 @@
+STT{w3bs1ck3ts_a2_wwwwwwww1rd}
+
+//flag for the second challenge
+
+STT{sike_look_into_flask_debugger!}

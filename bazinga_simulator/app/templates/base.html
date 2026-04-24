@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Bazinga simulator{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/socket.io/4.0.1/socket.io.js"></script>
+</head>
+<body>
+<header class="site-header">
+    <div class="container nav">
+        <a class="brand" href="{{ url_for('serve_index') }}">🧱 Bazinga simulator</a>
+
+        <nav class="nav-links">
+            {% if current_user.is_authenticated %}
+                <span class="user-pill">👤 {{ current_user.username }}</span>
+                <a class="btn btn-small btn-outline" href="{{ url_for('logout') }}">Logout</a>
+            {% else %}
+                <a href="{{ url_for('serve_login') }}">Login</a>
+                <a class="btn btn-small btn-outline" href="{{ url_for('serve_register') }}">Register</a>
+            {% endif %}
+        </nav>
+    </div>
+</header>
+    <main>
+        {% block content %}{% endblock %}
+    </main>
+</body>
+</html>

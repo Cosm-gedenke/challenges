@@ -1,0 +1,5 @@
+STT{w3w_r1b5ts_1r7_c44l}
+
+//this is the real flag for the first challenge
+
+/api/changepassword, POST request for change password, takes one parameter, ?password, as a string.

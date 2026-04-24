@@ -1,0 +1,106 @@
+{% extends "base.html" %}
+
+{% block title %}Bazinga simulator - Home{% endblock %}
+
+{% block content %}
+<section class="hero">
+    <div class="container hero-grid">
+        <div class="hero-copy">
+            <h1>🧱 Bazinga simulator</h1>
+            <p>narcotics being sold actually awesome new CVEs???</p>
+
+            <div class="hero-actions">
+                <a class="btn btn-primary" href="{{ url_for('serve_register') }}">Create account</a>
+                <a class="btn btn-secondary" href="{{ url_for('serve_login') }}">Login</a>
+            </div>
+        </div>
+
+        <div class="hero-side">
+            <span class="hero-badge">new gen communication</span>
+            <h3>Find bazingas. Talk to admins. Build bazinga points.</h3>
+            <p>only the CSS was clanked, therefore this challenge should not have unintended solves! also keep in mind the bot password will reset everytime you leave the socket</p>
+        </div>
+    </div>
+</section>
+
+<section class="stats">
+    <div class="container stats-grid">
+        <div class="stat-card">
+            <div class="stat-number">1+</div>
+            <div class="stat-label">bazingas Listed</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-number">420+</div>
+            <div class="stat-label">Bazinga Red teamers</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-number">$69M+</div>
+            <div class="stat-label">In bazingas</div>
+        </div>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container section-card">
+        <h2>Bazinga</h2>
+        <p>i'm out of creativity but yeah, look at me, i'm cool, skibidi</p>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container section-card">
+        <h2>Why Choose Bazinga simulator</h2>
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="feature-icon">🧪</div>
+                <h3>Discover new CVEs</h3>
+                <p>Find new awesome CVEs out there, or something</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🛡️</div>
+                <h3>Please don't find a non intended solve</h3>
+                <p>I'm good at writing challenges I swear</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">✅</div>
+                <h3>Quality Verified</h3>
+                <p>I'm once again out of creativity</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🌍</div>
+                <h3>Global Community</h3>
+                <p>bazinga hunters all around the world waiting for you</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">💸</div>
+                <h3>Fair Deals</h3>
+                <p>bazinga.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">⭐</div>
+                <h3>Seller Ratings</h3>
+                <p>Build your reputation with bazinga points</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">💬</div>
+                <h3>Talk to me</h3>
+                <p>Click here to converse with an admin :D</p>
+                <p><a href="{{ url_for('conversation') }}">Open chat</a></p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="cta">
+    <div class="container">
+        <div class="cta-box">
+            <h2>Ready to Get Started?</h2>
+            <p>checkout the /flag endpoint, cool right? you noobs can't access it</p>
+            <div class="cta-actions">
+                <a class="btn btn-primary" href="{{ url_for('serve_register') }}">Register</a>
+                <a class="btn btn-outline" href="{{ url_for('serve_login') }}">Login</a>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
